@@ -1,0 +1,27 @@
+{% extends 'students/base.html' %}
+
+{% block content %}
+
+<h2>Welcome to Student Management System!</h2>
+
+<h3>Student Details</h3>
+
+<p>Name: {{ name }}</p>
+<p>Course: {{ course }}</p>
+<p>College: {{ college }}</p>
+
+{% if is_student %}
+    <p>You are a registered student!</p>
+{% else %}
+    <p>You are not registered.</p>
+{% endif %}
+
+<h3>Our Students</h3>
+
+<ul>
+    {% for student in students %}
+        <li>{{ student }}</li>
+    {% endfor %}
+</ul>
+
+{% endblock %}
