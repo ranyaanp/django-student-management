@@ -9,6 +9,7 @@
         nav { display: flex; flex-wrap: wrap; gap: 1.25rem; padding-bottom: 1rem; border-bottom: 2px solid #cce4de; }
         a { color: #086959; text-underline-offset: .25em; }
     </style>
+    {% block extra_head %}{% endblock %}
 </head>
 <body>
     <nav>
@@ -16,8 +17,12 @@
         <a href="{% url 'about' %}">About</a>
         <a href="{% url 'contact' %}">Contact</a>
         <a href="{% url 'student_list' %}">Students</a>
+        <a href="{% url 'register_student' %}">Register student</a>
     </nav>
     <main>
+        {% for message in messages %}
+            <p role="status">{{ message }}</p>
+        {% endfor %}
         {% block content %}{% endblock %}
     </main>
 </body>

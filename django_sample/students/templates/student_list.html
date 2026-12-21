@@ -1,5 +1,27 @@
-def student_list(request):
-    students = Student.objects.all()
-    return render(request, 'student_list.html', {
-        'students': students
-    })
+{% extends "base.html" %}
+{% block content %}
+<h1>Students</h1>
+<form method="get">
+    <label>Course <input name="course" value="{{ course }}" placeholder="MCA"></label>
+    <button type="submit">Filter</button>
+    <a href="{% url 'student_list' %}">Show all</a>
+</form>
+<p>Total students: {{ total }}{% if course %} · Matching students: {{ students|length }}{% endif %}</p>
+<table style="width:100%; text-align:left">
+    <thead>
+        <tr><th>ID</th><th>Name</th><th>Course</th><th>Joined</th></tr>
+    </thead>
+    <tbody>
+        {% for student in students %}
+        <tr>
+            <td>{{ student.id }}</td>
+            <td>{{ student.student_name }}</td>
+            <td>{{ student.course }}</td>
+            <td>{{ student.joined_date }}</td>
+        </tr>
+        {% empty %}
+        <tr><td colspan="4">{% if course %}No students match this course.{% else %}No students yet.{% endif %}</td></tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}
