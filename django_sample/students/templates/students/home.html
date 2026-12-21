@@ -1,0 +1,7 @@
+{% extends "students/base.html" %}
+
+{% block content %}
+  <h1>{{ welcome }}</h1>
+  <p>Browse the student list or find out how to reach the team.</p>
+  <a class="button" href="{% url 'student_list' %}">View student list &rarr;</a>
+{% endblock %}

@@ -1,0 +1,14 @@
+{% extends "students/base.html" %}
+
+{% block content %}
+  <h1>Student directory</h1>
+  {% if students %}
+    <ul>
+      {% for student in students %}
+        <li>{{ student }}</li>
+      {% endfor %}
+    </ul>
+  {% else %}
+    <p>No students yet.</p>
+  {% endif %}
+{% endblock %}

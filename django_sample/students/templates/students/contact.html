@@ -1,0 +1,10 @@
+{% extends "students/base.html" %}
+
+{% block content %}
+  <h1>Contact the Students team</h1>
+  {% if email %}
+    <a href="mailto:{{ email }}">{{ email }}</a>
+  {% else %}
+    <p>The team hasn't added a contact email yet.</p>
+  {% endif %}
+{% endblock %}
