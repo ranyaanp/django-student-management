@@ -1,16 +1,28 @@
 {% extends "base.html" %}
-
 {% block title %}Home{% endblock %}
-
 {% block content %}
-    <h1>Welcome {{ name }}</h1>
-    <p>Course: {{ course }}</p>
-    {% if college %}
-        <p>College: {{ college }}</p>
-    {% endif %}
-    {% if mark != None %}
-        <p>Mark: {{ mark }}</p>
-    {% else %}
-        <p>Mark pending</p>
-    {% endif %}
+<section class="hero">
+    <p class="eyebrow">Student portal</p>
+    <h1>Welcome, {{ name }}</h1>
+    <a class="button" href="{% url 'student_list' %}">View students &rarr;</a>
+    <svg viewBox="0 0 420 280" aria-hidden="true">
+        <circle cx="273" cy="113" r="99" fill="#ffffff"/>
+        <path fill="#66c9fa" d="M0 280Q90 120 230 212Q360 110 420 170V280Z"/>
+        <path fill="#dbf3ff" d="M88 280V157H362V280Z"/>
+        <path fill="#229add" d="M70 160l43-37h230l39 37Z"/>
+        <path fill="#ffffff" d="M161 280V120l64-38 64 38v160Z"/>
+        <path stroke="#075985" stroke-width="8" fill="none" d="M148 126l77-47 77 47M149 134h152M158 260h134M149 272h152"/>
+        <circle cx="225" cy="111" r="11" fill="#38bdf8"/>
+        <path stroke="#036ca6" stroke-width="14" d="M111 180v31m26-31v31m176-31v31m26-31v31M180 150v96m90-96v96"/>
+        <path fill="#036ca6" d="M203 256v-52a22 22 0 0 1 44 0v52Z"/>
+        <path fill="#1197da" d="M19 280q49-300 87 0M319 280q55-368 93 0"/>
+        <path fill="#065886" d="M0 280v-55q44-49 89 18 39-21 62 37M293 280q20-58 65-35 29-66 62-41v76"/>
+    </svg>
+</section>
+<h2>Academic overview</h2>
+<dl>
+    <div><dt>Course</dt><dd>{{ course }}</dd></div>
+    {% if college %}<div><dt>College</dt><dd>{{ college }}</dd></div>{% endif %}
+    <div><dt>Mark</dt><dd>{{ mark|default_if_none:"Pending" }}</dd></div>
+</dl>
 {% endblock %}

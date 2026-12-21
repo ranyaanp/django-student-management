@@ -1,29 +1,37 @@
-<!DOCTYPE html>
+{% load static %}
+<!doctype html>
 <html lang="en">
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>{% block title %}Students{% endblock %}</title>
-    <style>
-        body { max-width: 44rem; margin: auto; padding: 2rem 1rem; font: 1.1rem/1.6 system-ui; color: #183046; }
-        nav { display: flex; flex-wrap: wrap; gap: 1.25rem; padding-bottom: 1rem; border-bottom: 2px solid #cce4de; }
-        a { color: #086959; text-underline-offset: .25em; }
-    </style>
-    {% block extra_head %}{% endblock %}
+    <title>{% block title %}Students{% endblock %} | Campus</title>
+    <link rel="stylesheet" href="{% static 'students/site.css' %}">
 </head>
 <body>
-    <nav>
-        <a href="{% url 'home' %}">Home</a>
-        <a href="{% url 'about' %}">About</a>
-        <a href="{% url 'contact' %}">Contact</a>
-        <a href="{% url 'student_list' %}">Students</a>
-        <a href="{% url 'register_student' %}">Register student</a>
+<header>
+    <nav aria-label="Main">
+        <a class="brand" href="{% url 'home' %}">
+            <svg width="34" height="34" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+                <rect width="36" height="36" rx="10" fill="#036ca6"/>
+                <path d="M5 15l13-6 13 6-13 6zM10 20v5q8 5 16 0v-5M30 16v8" stroke="#ffffff" stroke-width="2" stroke-linejoin="round"/>
+            </svg>Campus
+        </a>
+        {% with page=request.resolver_match.url_name %}
+        <div class="links">
+            <a href="{% url 'home' %}" {% if page == 'home' %}aria-current="page"{% endif %}>Home</a>
+            <a href="{% url 'student_list' %}" {% if page == 'student_list' %}aria-current="page"{% endif %}>Students</a>
+            <a href="{% url 'about' %}" {% if page == 'about' %}aria-current="page"{% endif %}>About</a>
+            <a href="{% url 'contact' %}" {% if page == 'contact' %}aria-current="page"{% endif %}>Contact</a>
+        </div>
+        {% endwith %}
+        <a class="button" href="{% url 'register_student' %}">+ Register student</a>
     </nav>
-    <main>
-        {% for message in messages %}
-            <p role="status">{{ message }}</p>
-        {% endfor %}
-        {% block content %}{% endblock %}
-    </main>
+</header>
+<main>
+    {% for message in messages %}
+        <p role="status">{{ message }}</p>
+    {% endfor %}
+    {% block content %}{% endblock %}
+</main>
 </body>
 </html>

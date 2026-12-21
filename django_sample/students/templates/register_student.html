@@ -1,27 +1,26 @@
 {% extends "base.html" %}
 {% block title %}Register student{% endblock %}
-{% block extra_head %}
-<style>
-    form { max-width: 30rem; }
-    input { display: block; box-sizing: border-box; width: 100%; padding: .5rem; font: inherit; border: 1px solid #718595; border-radius: .35rem; }
-    form div { margin-bottom: 1rem; }
-    button { background: #086959; color: white; font: inherit; border: none; border-radius: .35rem; padding: .5rem 1rem; margin-right: 1rem; cursor: pointer; }
-    .errorlist { color: #a52121; margin: .25rem 0; }
-</style>
-{% endblock %}
 {% block content %}
-<h1>Register student</h1>
-<form method="post">
-    {% csrf_token %}
-    {{ form.non_field_errors }}
-    {% for field in form %}
-        <div>
-            {{ field.label_tag }}
-            {{ field }}
-            {{ field.errors }}
+<section class="panel">
+    <p class="eyebrow">Admissions</p>
+    <h1>Register student</h1>
+    <p>All fields are required.</p>
+    <form method="post">
+        {% csrf_token %}
+        {{ form.non_field_errors }}
+        <div class="fields">
+            {% for field in form %}
+            <div>
+                {{ field.label_tag }}
+                {{ field }}
+                {{ field.errors }}
+            </div>
+            {% endfor %}
         </div>
-    {% endfor %}
-    <button type="submit">Register student</button>
-    <a href="{% url 'student_list' %}">Cancel</a>
-</form>
+        <div class="actions">
+            <button type="submit">Register student</button>
+            <a href="{% url 'student_list' %}">Cancel</a>
+        </div>
+    </form>
+</section>
 {% endblock %}

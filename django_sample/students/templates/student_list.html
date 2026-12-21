@@ -1,27 +1,33 @@
 {% extends "base.html" %}
 {% block content %}
+<p class="eyebrow">Directory</p>
 <h1>Students</h1>
-<form method="get">
-    <label>Course <input name="course" value="{{ course }}" placeholder="MCA"></label>
-    <button type="submit">Filter</button>
-    <a href="{% url 'student_list' %}">Show all</a>
-</form>
-<p>Total students: {{ total }}{% if course %} · Matching students: {{ students|length }}{% endif %}</p>
-<table style="width:100%; text-align:left">
-    <thead>
-        <tr><th>ID</th><th>Name</th><th>Course</th><th>Joined</th></tr>
-    </thead>
-    <tbody>
-        {% for student in students %}
-        <tr>
-            <td>{{ student.id }}</td>
-            <td>{{ student.student_name }}</td>
-            <td>{{ student.course }}</td>
-            <td>{{ student.joined_date }}</td>
-        </tr>
-        {% empty %}
-        <tr><td colspan="4">{% if course %}No students match this course.{% else %}No students yet.{% endif %}</td></tr>
-        {% endfor %}
-    </tbody>
-</table>
+<section class="directory">
+    <div class="toolbar">
+        <strong>Total students: {{ total }}</strong>
+        <form method="get" class="actions">
+            <input aria-label="Course" name="course" value="{{ course }}" placeholder="Course, e.g. MCA">
+            <button>Filter</button>
+            <a href="{% url 'student_list' %}">Show all</a>
+        </form>
+    </div>
+    {% if course %}<p class="results">Matching students: {{ students|length }}</p>{% endif %}
+    <div class="scroll">
+        <table>
+            <thead><tr><th>ID</th><th>Name</th><th>Course</th><th>Joined</th></tr></thead>
+            <tbody>
+                {% for student in students %}
+                <tr>
+                    <td>#{{ student.id }}</td>
+                    <td><b class="avatar" aria-hidden="true">{{ student.student_name|first|upper }}</b>{{ student.student_name }}</td>
+                    <td><span>{{ student.course }}</span></td>
+                    <td>{{ student.joined_date }}</td>
+                </tr>
+                {% empty %}
+                <tr><td colspan="4">{% if course %}No students match this course.{% else %}No students yet.{% endif %}</td></tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</section>
 {% endblock %}
